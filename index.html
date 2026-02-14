@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Valentín 🦋</title>
+    <style>
+        :root {
+            --azul-claro: #e3f2fd;
+            --azul-medio: #90caf9;
+            --azul-fuerte: #1976d2;
+            --blanco: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--azul-claro), #bbdefb);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Garamond', serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Mariposas animadas */
+        .mariposa {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: url('https://cdn-icons-png.flaticon.com/512/744/744502.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.6;
+            animation: volar 10s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes volar {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, -100px) rotate(20deg); }
+            50% { transform: translate(200px, 50px) rotate(-20deg); }
+            75% { transform: translate(-100px, 150px) rotate(10deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 2px solid var(--blanco);
+            z-index: 10;
+            max-width: 85%;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            color: var(--azul-fuerte);
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        .buttons {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        #siBtn {
+            background-color: var(--azul-fuerte);
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #b0bec5;
+            color: white;
+            position: relative;
+        }
+
+        /* Sobre y Carta */
+        #sobreContainer {
+            display: none;
+            margin-top: 20px;
+            perspective: 1000px;
+            z-index: 20;
+        }
+
+        .carta {
+            background: var(--blanco);
+            width: 320px;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-left: 10px solid var(--azul-medio);
+            text-align: left;
+            font-style: italic;
+            color: #444;
+            line-height: 1.5;
+            transform: scale(0);
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .carta.show {
+            transform: scale(1);
+        }
+
+        .firma {
+            margin-top: 20px;
+            text-align: right;
+            font-weight: bold;
+            color: var(--azul-fuerte);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mariposa" style="top:10%; left:10%; animation-delay: 0s;"></div>
+    <div class="mariposa" style="top:50%; left:80%; animation-delay: 2s;"></div>
+    <div class="mariposa" style="top:80%; left:20%; animation-delay: 4s;"></div>
+
+    <div class="container" id="mainContainer">
+        <h1>¿Quieres ser mi San Valentín?</h1>
+        <div class="buttons">
+            <button id="siBtn" onclick="aceptar()">SÍ</button>
+            <button id="noBtn" onmouseover="moverBoton(this)" onclick="moverBoton(this)">No</button>
+        </div>
+    </div>
+
+    <div id="sobreContainer">
+        <div class="carta" id="miCarta">
+            <p>Hoy celebramos nuestro primer 14 de febrero juntos, y no puedo dejar de sentirme afortunado de tenerte a mi lado.</p>
+            <p>Quiero que sepas que te quiero muchísimo y que eres increíblemente importante para mí. Gracias por aceptar ser mi valentín jajaja, me haces muy feliz.</p>
+            <p>Te prometo que el próximo 14 de febrero estaremos juntitos.</p>
+            <div class="firma">Con amor, para Katy ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        let escalaSi = 1;
+
+        function moverBoton(boton) {
+            const x = Math.random() * (window.innerWidth - boton.offsetWidth);
+            const y = Math.random() * (window.innerHeight - boton.offsetHeight);
+            boton.style.position = "absolute";
+            boton.style.left = x + "px";
+            boton.style.top = y + "px";
+
+            escalaSi += 0.6;
+            document.getElementById('siBtn').style.transform = `scale(${escalaSi})`;
+        }
+
+        function aceptar() {
+            // Desaparecer pregunta
+            document.getElementById('mainContainer').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('mainContainer').style.display = 'none';
+                document.getElementById('sobreContainer').style.display = 'block';
+                
+                // Esperar 5 segundos exactos para mostrar la carta
+                setTimeout(() => {
+                    document.getElementById('miCarta').classList.add('show');
+                }, 5000); 
+            }, 500);
+        }
+    </script>
+</body>
+</html>
